@@ -1,0 +1,67 @@
+package stack
+
+import (
+	"testing"
+)
+
+func TestStack(t *testing.T) {
+	s := NewStack[int]()
+	
+	// Проверка IsEmpty
+	if !s.IsEmpty() {
+		t.Error("Новый стек должен быть пустым")
+	}
+	
+	// Проверка Push и Size
+	s.Push(1)
+	s.Push(2)
+	s.Push(3)
+	
+	if s.Size() != 3 {
+		t.Errorf("Ожидаемый размер 3, получен %d", s.Size())
+	}
+	
+	// Проверка Top
+	top, err := s.Top()
+	if err != nil {
+		t.Error("Top не должен возвращать ошибку")
+	}
+	if top != 3 {
+		t.Errorf("Ожидаемый верхний элемент 3, получен %d", top)
+	}
+	
+	// Проверка Pop
+	pop, err := s.Pop()
+	if err != nil {
+		t.Error("Pop не должен возвращать ошибку")
+	}
+	if pop != 3 {
+		t.Errorf("Ожидаемый извлеченный элемент 3, получен %d", pop)
+	}
+	
+	if s.Size() != 2 {
+		t.Errorf("Ожидаемый размер 2, получен %d", s.Size())
+	}
+	
+	// Проверка Clear
+	s.Clear()
+	if !s.IsEmpty() {
+		t.Error("После Clear стек должен быть пустым")
+	}
+}
+
+func TestStackString(t *testing.T) {
+	s := NewStack[string]()
+	s.Push("a")
+	s.Push("b")
+	
+	top, _ := s.Top()
+	if top != "b" {
+		t.Errorf("Ожидаемый верхний элемент 'b', получен '%s'", top)
+	}
+	
+	pop, _ := s.Pop()
+	if pop != "b" {
+		t.Errorf("Ожидаемый извлеченный элемент 'b', получен '%s'", pop)
+	}
+}

@@ -1,0 +1,40 @@
+package main
+
+import (
+	"fmt"
+	"github.com/yourusername/stack-project/pkg/stack"
+)
+
+func main() {
+	// Стек для целых чисел
+	intStack := stack.NewStack[int]()
+	intStack.Push(10)
+	intStack.Push(20)
+	intStack.Push(30)
+	intStack.Print() // 30 20 10
+
+	top, _ := intStack.Top()
+	fmt.Printf("Верхний элемент: %d\n", top)
+	
+	popped, _ := intStack.Pop()
+	fmt.Printf("Извлечение: %d\n", popped)
+	intStack.Print() // 20 10
+
+	// Стек для строк
+	stringStack := stack.NewStack[string]()
+	stringStack.Push("Hello")
+	stringStack.Push("World")
+	stringStack.Push("Go")
+	stringStack.Print() // Go World Hello
+
+	// Стек для пользовательского типа
+	type Person struct {
+		Name string
+		Age  int
+	}
+	
+	personStack := stack.NewStack[Person]()
+	personStack.Push(Person{Name: "Alice", Age: 30})
+	personStack.Push(Person{Name: "Bob", Age: 25})
+	personStack.Print() // {Bob 25} {Alice 30}
+}
